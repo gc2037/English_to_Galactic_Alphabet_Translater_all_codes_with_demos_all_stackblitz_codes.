@@ -1,0 +1,1 @@
+# English_to_Galactic_Alphabet_Translater_all_codes_with_demos_all_stackblitz_codes.
