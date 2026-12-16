@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101116" />
+    <title>Mimo Code Pack | Galactic Translator</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .code-page { padding: 48px 0 20px; }
+      .code-page h1 { margin: 14px 0 12px; font-size: clamp(36px, 6vw, 56px); }
+      .code-intro { max-width: 720px; color: #a4a4b0; font-size: 14px; line-height: 1.75; }
+      .copy-all { margin: 14px 0 28px; padding: 11px 15px; border: 1px solid #c3f56a; border-radius: 6px; background: #c3f56a; color: #171b11; cursor: pointer; font: 500 11px "DM Mono", monospace; letter-spacing: .04em; }
+      .copy-all:hover { background: #d5ff91; }
+      .code-card { margin: 14px 0; padding: 15px; border: 1px solid #30313b; border-radius: 8px; background: #18191f; }
+      .code-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: #c3f56a; font: 11px "DM Mono", monospace; }
+      .copy-file { padding: 7px 10px; border: 1px solid #3a3b46; border-radius: 5px; background: #22232a; color: #e2e0eb; cursor: pointer; font: 10px "DM Mono", monospace; }
+      .copy-file:hover { border-color: #c3f56a; }
+      .code-content { width: 100%; min-height: 280px; max-height: 560px; padding: 12px; resize: vertical; border: 1px solid #2a2b33; border-radius: 5px; background: #111217; color: #d4d2de; font: 11px/1.55 "DM Mono", monospace; tab-size: 2; }
+      #html-code { min-height: 340px; }
+      #css-code { min-height: 380px; }
+      .copy-status { min-height: 18px; margin: 10px 0 0; color: #c3f56a; font: 10px "DM Mono", monospace; }
+      .lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; }
+      .lesson { padding: 14px; border: 1px solid #2a2b33; border-radius: 7px; color: #a4a4b0; font-size: 11px; line-height: 1.6; }
+      .lesson strong { display: block; margin-bottom: 6px; color: #d3cbff; font: 11px "DM Mono", monospace; }
+      @media (max-width: 640px) { .lesson-grid { grid-template-columns: 1fr; } .code-title { align-items: flex-start; } .code-content { font-size: 10px; } }
+    </style>
+    <script src="code.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>GALACTIC<span class="brand-period">.</span></span></a>
+        <a class="top-link" href="index.html">Open demo <span aria-hidden="true">↗</span></a>
+      </header>
+      <main class="code-page">
+        <div class="eyebrow"><span class="status-dot"></span> MIMO · THREE EDITOR PANES</div>
+        <h1>Copy. Paste. <span>Explore.</span></h1>
+        <p class="code-intro">The project is separated into HTML, CSS, and JavaScript so you can paste each part into the matching Mimo editor. Read the notes below, inspect or edit any code panel, then copy individual files or the complete three-file project. The code shown here is loaded directly from the neighboring project files.</p>
+        <div class="lesson-grid">
+          <div class="lesson"><strong>01 / HTML</strong>Build the page structure, accessible labels, input/output panels, examples, and alphabet-key container.</div>
+          <div class="lesson"><strong>02 / CSS</strong>Style the dark responsive interface, controls, cards, and smaller-screen layout.</div>
+          <div class="lesson"><strong>03 / JAVASCRIPT</strong>Map letters, decode in reverse, update the UI live, render the key, swap directions, and copy results.</div>
+        </div>
+        <button class="copy-all" id="copy-all" type="button">COPY ALL CODE (HTML + CSS + JS)</button>
+        <p class="copy-status" id="copy-all-status" aria-live="polite"></p>
+
+        <section class="code-card" aria-labelledby="html-title">
+          <div class="code-title"><span id="html-title">index.html · HTML PANE</span><button class="copy-file" type="button" data-copy="html-code">COPY HTML</button></div>
+          <textarea class="code-content" id="html-code" readonly spellcheck="false" aria-label="HTML source"></textarea>
+          <p class="copy-status" id="html-status" aria-live="polite"></p>
+        </section>
+        <section class="code-card" aria-labelledby="css-title">
+          <div class="code-title"><span id="css-title">styles.css · CSS PANE</span><button class="copy-file" type="button" data-copy="css-code">COPY CSS</button></div>
+          <textarea class="code-content" id="css-code" readonly spellcheck="false" aria-label="CSS source"></textarea>
+          <p class="copy-status" id="css-status" aria-live="polite"></p>
+        </section>
+        <section class="code-card" aria-labelledby="js-title">
+          <div class="code-title"><span id="js-title">app.js · JAVASCRIPT PANE</span><button class="copy-file" type="button" data-copy="js-code">COPY JAVASCRIPT</button></div>
+          <textarea class="code-content" id="js-code" readonly spellcheck="false" aria-label="JavaScript source"></textarea>
+          <p class="copy-status" id="js-status" aria-live="polite"></p>
+        </section>
+        <p class="code-intro">For Mimo, use the individual copy buttons and paste each file into its matching editor pane. “Copy all” is a convenient combined export with file-name separators. If your browser blocks clipboard access, select the code in a panel and copy it manually.</p>
+      </main>
+      <footer class="footer"><span>MADE FOR CURIOUS MINDS <span class="footer-star">✳</span></span><span>NO TRANSLATION. JUST TRANSFORMATION.</span></footer>
+    </div>
+  </body>
+</html>

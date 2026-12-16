@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Translate English to the Minecraft enchanting-table Galactic alphabet and back."
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>Galactic — English to Galactic Alphabet Translator</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Galactic Translator home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>GALACTIC<span class="brand-period">.</span></span>
+        </a>
+        <a class="top-link" href="#alphabet">Alphabet key <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="status-dot"></span> A FIELD GUIDE TO THE UNKNOWN</div>
+          <h1 id="page-title">Words from one world.<br /><span>Written for another.</span></h1>
+          <p class="hero-copy">
+            Turn ordinary English into the Galactic alphabet—and decode it right back.
+            Your message never leaves this page.
+          </p>
+        </section>
+
+        <section class="translator-card" aria-label="Translator">
+          <div class="translator-heading">
+            <div class="direction-label">
+              <span class="direction-icon" aria-hidden="true">⌁</span>
+              <span id="direction-title">ENGLISH <span class="arrow">→</span> GALACTIC</span>
+            </div>
+            <button class="swap-button" id="swap-button" type="button" aria-label="Swap translation direction">
+              <span aria-hidden="true">⇄</span>
+              <span class="swap-label">SWAP</span>
+            </button>
+          </div>
+
+          <div class="translation-grid">
+            <div class="text-panel input-panel">
+              <div class="panel-topline">
+                <label for="source-text" id="source-label">YOUR MESSAGE</label>
+                <button class="text-action" id="clear-button" type="button">CLEAR</button>
+              </div>
+              <textarea
+                id="source-text"
+                maxlength="2000"
+                placeholder="Type something to translate..."
+                spellcheck="false"
+                aria-describedby="input-hint"
+              ></textarea>
+              <div class="panel-footer">
+                <span id="input-hint">Letters, numbers &amp; punctuation are welcome</span>
+                <span class="counter"><span id="char-count">0</span> / 2,000</span>
+              </div>
+            </div>
+
+            <div class="text-panel output-panel">
+              <div class="panel-topline">
+                <span id="result-label">GALACTIC TRANSLATION</span>
+                <span class="live-badge"><span></span> LIVE</span>
+              </div>
+              <div class="output-text" id="result-text" role="status" aria-live="polite">
+                <span class="output-placeholder">Your translation will appear here...</span>
+              </div>
+              <div class="panel-footer">
+                <span id="output-hint">A = ᔑ &nbsp;·&nbsp; B = ʖ &nbsp;·&nbsp; C = ᓵ</span>
+                <button class="copy-button" id="copy-button" type="button" disabled>
+                  <span aria-hidden="true">▢</span> <span id="copy-label">COPY</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-row">
+            <span class="example-label">TRY A TRANSMISSION</span>
+            <button type="button" class="example-chip" data-example="Hello, world!">Hello, world!</button>
+            <button type="button" class="example-chip" data-example="The stars are calling.">The stars are calling.</button>
+            <button type="button" class="example-chip" data-example="Take me to the moon">Take me to the moon</button>
+          </div>
+        </section>
+
+        <section class="alphabet-section" id="alphabet" aria-labelledby="alphabet-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow">THE DECODER RING</div>
+              <h2 id="alphabet-title">Know your symbols.</h2>
+            </div>
+            <p>Every letter has its match.<br />Spaces and punctuation stay as they are.</p>
+          </div>
+          <div class="alphabet-grid" id="alphabet-grid" aria-label="English to Galactic alphabet key"></div>
+        </section>
+
+        <section class="note-card">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p><strong>A note from Earth</strong><br />This is a playful substitution cipher inspired by the Minecraft enchanting-table alphabet. It’s perfect for puzzles and messages—not for keeping secrets.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>MADE FOR CURIOUS MINDS <span class="footer-star">✳</span></span>
+        <span>NO TRANSLATION. JUST TRANSFORMATION.</span>
+      </footer>
+    </div>
+  </body>
+</html>

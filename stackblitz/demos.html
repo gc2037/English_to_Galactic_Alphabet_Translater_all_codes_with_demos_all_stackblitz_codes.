@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101116" />
+    <title>Translator Demos | Galactic</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .demo-page { padding: 54px 0 20px; }
+      .demo-page h1 { margin: 15px 0 12px; font-size: clamp(38px, 6vw, 58px); }
+      .demo-intro { max-width: 600px; color: #a4a4b0; line-height: 1.7; }
+      .demo-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0; }
+      .demo-card { display: flex; flex-direction: column; min-height: 245px; padding: 18px; border: 1px solid #30313b; border-radius: 9px; background: #18191f; }
+      .demo-number { color: #aaa1ff; font: 10px "DM Mono", monospace; letter-spacing: .1em; }
+      .demo-card h2 { margin: 14px 0 10px; font-size: 19px; }
+      .demo-source { color: #c9c8d3; font-size: 13px; }
+      .demo-output { flex: 1; margin: 12px 0 18px; color: #d3cbff; font: 19px/1.6 "Space Grotesk", sans-serif; overflow-wrap: anywhere; }
+      .demo-actions { display: flex; gap: 8px; }
+      .demo-actions button, .demo-actions a { padding: 8px 10px; border: 1px solid #3a3b46; border-radius: 5px; background: #22232a; color: #c5c4d0; cursor: pointer; font: 10px "DM Mono", monospace; text-decoration: none; }
+      .demo-actions button:hover, .demo-actions a:hover { border-color: #c3f56a; color: #f2f1f5; }
+      .demo-status { min-height: 17px; margin: 12px 0 0; color: #c3f56a; font: 10px "DM Mono", monospace; }
+      @media (max-width: 720px) { .demo-list { grid-template-columns: 1fr; } .demo-card { min-height: 205px; } }
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const alphabet = { A:"ᔑ",B:"ʖ",C:"ᓵ",D:"↸",E:"ᒷ",F:"⎓",G:"⊣",H:"⍑",I:"╎",J:"⋮",K:"ꖌ",L:"ꖎ",M:"ᒲ",N:"リ",O:"𝙹",P:"!¡",Q:"ᑑ",R:"∷",S:"ᓭ",T:"ℸ",U:"⚍",V:"⍊",W:"∴",X:"̇/",Y:"||",Z:"ᔭ" };
+        document.querySelectorAll(".demo-card").forEach((card) => {
+          const source = card.dataset.source;
+          const output = Array.from(source, (character) => alphabet[character.toUpperCase()] ?? character).join("");
+          card.querySelector(".demo-output").textContent = output;
+          card.querySelector(".copy-demo").addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(output);
+              card.querySelector(".demo-status").textContent = "Copied demo translation.";
+            } catch {
+              card.querySelector(".demo-status").textContent = "Clipboard unavailable. Select and copy the translation above.";
+            }
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>GALACTIC<span class="brand-period">.</span></span></a>
+        <a class="top-link" href="index.html">Open translator <span aria-hidden="true">↗</span></a>
+      </header>
+      <main class="demo-page">
+        <div class="eyebrow"><span class="status-dot"></span> THREE QUICK TRANSMISSIONS</div>
+        <h1>See it in <span>action.</span></h1>
+        <p class="demo-intro">Each example shows how the translator handles everyday phrases, punctuation, and numbers. Click “Copy glyphs” to copy an individual result, or open the full translator to try your own message.</p>
+        <section class="demo-list" aria-label="Translation demos">
+          <article class="demo-card" data-source="Hello, world!">
+            <span class="demo-number">DEMO 01 · GREETING</span>
+            <h2>A message from Earth</h2>
+            <div class="demo-source">Hello, world!</div>
+            <div class="demo-output" aria-live="polite"></div>
+            <div class="demo-actions"><button class="copy-demo" type="button">COPY GLYPHS</button><a href="index.html">TRY IT</a></div>
+            <p class="demo-status" aria-live="polite"></p>
+          </article>
+          <article class="demo-card" data-source="The stars are calling.">
+            <span class="demo-number">DEMO 02 · PUNCTUATION</span>
+            <h2>Follow the signal</h2>
+            <div class="demo-source">The stars are calling.</div>
+            <div class="demo-output" aria-live="polite"></div>
+            <div class="demo-actions"><button class="copy-demo" type="button">COPY GLYPHS</button><a href="index.html">TRY IT</a></div>
+            <p class="demo-status" aria-live="polite"></p>
+          </article>
+          <article class="demo-card" data-source="Meet me at 8!">
+            <span class="demo-number">DEMO 03 · NUMBERS</span>
+            <h2>A rendezvous</h2>
+            <div class="demo-source">Meet me at 8!</div>
+            <div class="demo-output" aria-live="polite"></div>
+            <div class="demo-actions"><button class="copy-demo" type="button">COPY GLYPHS</button><a href="index.html">TRY IT</a></div>
+            <p class="demo-status" aria-live="polite"></p>
+          </article>
+        </section>
+        <p class="demo-intro">Only A–Z letters change into Galactic symbols. Spaces, digits, and punctuation are kept exactly as entered.</p>
+      </main>
+      <footer class="footer"><span>MADE FOR CURIOUS MINDS <span class="footer-star">✳</span></span><span>NO TRANSLATION. JUST TRANSFORMATION.</span></footer>
+    </div>
+  </body>
+</html>

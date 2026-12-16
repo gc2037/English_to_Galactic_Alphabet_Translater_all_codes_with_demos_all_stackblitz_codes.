@@ -1,0 +1,9 @@
+{
+  "name": "galactic-translator-stackblitz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dependency-free English to Galactic alphabet translator demo.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,16 +1,14 @@
 # Galactic Translator
 
-A lightweight, responsive English ⇄ Galactic alphabet translator inspired by the Minecraft enchanting-table alphabet. It runs entirely in the browser and does not send entered text anywhere.
+A responsive English ⇄ Galactic alphabet translator inspired by the Minecraft enchanting-table alphabet. Translation runs in the browser; entered text is not sent to a server.
 
-## Run it
+## Run the main demo
 
-Open `index.html` in a modern browser, or serve this directory with any static web server. There are no build steps or package dependencies.
+Open `index.html` in a modern browser, or serve the repository with any static web server. No build step or app dependencies are required.
 
-## Features
+## Platform-ready code
 
-- Live translation in either direction
-- Copy and clear controls, plus example messages
-- Complete A–Z reference key
-- Responsive layout and accessible labels
+- **StackBlitz:** Import [`stackblitz/`](stackblitz/README.md) as a Node.js project. It includes all app files, a zero-dependency `npm start` server, and three demos in `demos.html`.
+- **Mimo:** Use the separate [`mimo/`](mimo/README.md) HTML, CSS, and JavaScript files in their matching editor panes. Run `npm start` from that folder and open `code.html` for individual **Copy** buttons and **Copy all code**.
 
-The Galactic alphabet is a playful substitution cipher, not encryption.
+The translator includes live two-way conversion, copy/clear controls, example messages, and the complete A–Z key. The Galactic alphabet is a playful substitution cipher, not encryption.

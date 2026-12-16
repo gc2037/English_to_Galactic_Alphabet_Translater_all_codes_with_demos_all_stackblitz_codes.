@@ -1,0 +1,9 @@
+{
+  "name": "galactic-translator-mimo-code-pack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mimo-ready HTML, CSS, and JavaScript source with copy controls.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
