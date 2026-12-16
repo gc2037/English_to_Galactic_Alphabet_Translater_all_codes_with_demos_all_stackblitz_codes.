@@ -165,7 +165,8 @@ h1 span {
 }
 
 .direction-label,
-.swap-button {
+.swap-button,
+.translator-controls {
   display: flex;
   align-items: center;
 }
@@ -186,6 +187,28 @@ h1 span {
 .arrow {
   padding: 0 7px;
   color: var(--accent);
+}
+
+.translator-controls {
+  gap: 8px;
+}
+
+.translator-controls label {
+  color: #8f8f9b;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.mode-select {
+  min-height: 34px;
+  padding: 0 24px 0 9px;
+  border: 1px solid #373842;
+  border-radius: 6px;
+  background: #22232a;
+  color: #e2e0eb;
+  font-family: var(--mono);
+  font-size: 10px;
 }
 
 .swap-button {
@@ -442,6 +465,12 @@ h2 {
   font-size: 9px;
 }
 
+.alphabet-grid.is-morse .letter-card span:first-child {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
 .note-card {
   padding: 17px 19px;
   display: flex;
@@ -556,6 +585,21 @@ h2 {
 
   .swap-label {
     display: none;
+  }
+
+  .translator-controls {
+    gap: 5px;
+  }
+
+  .translator-controls label {
+    display: none;
+  }
+
+  .mode-select {
+    max-width: 90px;
+    padding-left: 6px;
+    padding-right: 17px;
+    font-size: 9px;
   }
 
   .swap-button {

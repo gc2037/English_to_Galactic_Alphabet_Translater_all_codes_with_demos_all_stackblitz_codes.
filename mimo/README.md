@@ -16,6 +16,7 @@ This version is deliberately split into the three files used by Mimo's HTML, CSS
 ## What the app demonstrates
 
 - A 26-letter substitution map and reverse lookup
+- English-to-Morse encoding with letter, word, number, and common punctuation codes
 - Live input events and a character counter
 - Preserving spaces, punctuation, and numbers
 - Swapping direction without losing the current message

@@ -27,6 +27,63 @@ const alphabet = {
   Z: "ᔭ",
 };
 
+const morseAlphabet = {
+  A: ".-",
+  B: "-...",
+  C: "-.-.",
+  D: "-..",
+  E: ".",
+  F: "..-.",
+  G: "--.",
+  H: "....",
+  I: "..",
+  J: ".---",
+  K: "-.-",
+  L: ".-..",
+  M: "--",
+  N: "-.",
+  O: "---",
+  P: ".--.",
+  Q: "--.-",
+  R: ".-.",
+  S: "...",
+  T: "-",
+  U: "..-",
+  V: "...-",
+  W: ".--",
+  X: "-..-",
+  Y: "-.--",
+  Z: "--..",
+  0: "-----",
+  1: ".----",
+  2: "..---",
+  3: "...--",
+  4: "....-",
+  5: ".....",
+  6: "-....",
+  7: "--...",
+  8: "---..",
+  9: "----.",
+  ".": ".-.-.-",
+  ",": "--..--",
+  "?": "..--..",
+  "'": ".----.",
+  "!": "-.-.--",
+  "/": "-..-.",
+  "(": "-.--.",
+  ")": "-.--.-",
+  "&": ".-...",
+  ":": "---...",
+  ";": "-.-.-.",
+  "=": "-...-",
+  "+": ".-.-.",
+  "-": "-....-",
+  _: "..--.-",
+  '"': ".-..-.",
+  $: "...-..-",
+  "@": ".--.-.",
+};
+
 const source = document.querySelector("#source-text");
 const result = document.querySelector("#result-text");
 const count = document.querySelector("#char-count");
@@ -38,6 +95,7 @@ const resultLabel = document.querySelector("#result-label");
 const inputHint = document.querySelector("#input-hint");
 const outputHint = document.querySelector("#output-hint");
 const alphabetGrid = document.querySelector("#alphabet-grid");
+const modeSelect = document.querySelector("#mode-select");
 let isReversed = false;
 let copyResetTimer;
 
@@ -45,9 +103,27 @@ const reverseAlphabet = Object.fromEntries(
   Object.entries(alphabet).map(([letter, glyph]) => [glyph, letter]),
 );
 const reverseTokens = Object.keys(reverseAlphabet).sort((a, b) => b.length - a.length);
+const reverseMorse = Object.fromEntries(
+  Object.entries(morseAlphabet).map(([character, code]) => [code, character]),
+);
+
+function isMorseMode() {
+  return modeSelect.value === "morse";
+}
 
 function toGalactic(text) {
   return Array.from(text, (character) => alphabet[character.toUpperCase()] ?? character).join("");
+}
+
+function toMorse(text) {
+  return text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) =>
+      Array.from(word.toUpperCase(), (character) => morseAlphabet[character] ?? character).join(" "),
+    )
+    .join(" / ");
 }
 
 function toEnglish(text) {
@@ -70,9 +146,29 @@ function toEnglish(text) {
   return decoded;
 }
 
+function fromMorse(text) {
+  return text
+    .trim()
+    .split(/\s+\/\s+/)
+    .filter(Boolean)
+    .map((word) =>
+      word
+        .split(/\s+/)
+        .map((code) => reverseMorse[code] ?? code)
+        .join(""),
+    )
+    .join(" ");
+}
+
 function updateTranslation() {
   const text = source.value;
-  const translated = isReversed ? toEnglish(text) : toGalactic(text);
+  const translated = isReversed
+    ? isMorseMode()
+      ? fromMorse(text)
+      : toEnglish(text)
+    : isMorseMode()
+      ? toMorse(text)
+      : toGalactic(text);
   count.textContent = text.length.toLocaleString();
   copyButton.disabled = translated.length === 0;
   copyLabel.textContent = "COPY";
@@ -85,29 +181,49 @@ function updateTranslation() {
   }
 
   result.textContent = translated;
-  result.classList.toggle("is-galactic", !isReversed);
+  result.classList.toggle("is-galactic", !isReversed && !isMorseMode());
+}
+
+function updateModeLabels() {
+  const modeName = isMorseMode() ? "MORSE" : "GALACTIC";
+  directionTitle.innerHTML = isReversed
+    ? `${modeName} <span class="arrow">→</span> ENGLISH`
+    : `ENGLISH <span class="arrow">→</span> ${modeName}`;
+  sourceLabel.textContent = isReversed ? `${modeName} MESSAGE` : "YOUR MESSAGE";
+  resultLabel.textContent = isReversed ? "ENGLISH TRANSLATION" : `${modeName} TRANSLATION`;
+
+  if (isMorseMode()) {
+    source.placeholder = isReversed ? "Paste Morse code to decode..." : "Type English to encode...";
+    inputHint.textContent = isReversed
+      ? "Separate letters with spaces and words with /"
+      : "Letters, numbers, and common punctuation are supported";
+    outputHint.textContent = isReversed
+      ? ".- = A   ·   -... = B   ·   -.-. = C"
+      : "A = .-   ·   B = -...   ·   C = -.-.";
+  } else {
+    source.placeholder = isReversed ? "Paste Galactic symbols to decode..." : "Type something to translate...";
+    inputHint.textContent = isReversed
+      ? "Paste Galactic symbols to decode"
+      : "Letters, numbers & punctuation are welcome";
+    outputHint.textContent = isReversed
+      ? "ᔑ = A   ·   ʖ = B   ·   ᓵ = C"
+      : "A = ᔑ   ·   B = ʖ   ·   C = ᓵ";
+  }
+  alphabetGrid.classList.toggle("is-morse", isMorseMode());
 }
 
 function setDirection(reversed) {
   isReversed = reversed;
-  directionTitle.innerHTML = reversed
-    ? 'GALACTIC <span class="arrow">→</span> ENGLISH'
-    : 'ENGLISH <span class="arrow">→</span> GALACTIC';
-  sourceLabel.textContent = reversed ? "GALACTIC MESSAGE" : "YOUR MESSAGE";
-  resultLabel.textContent = reversed ? "ENGLISH TRANSLATION" : "GALACTIC TRANSLATION";
-  source.placeholder = reversed ? "Paste Galactic symbols to decode..." : "Type something to translate...";
-  inputHint.textContent = reversed
-    ? "Paste Galactic symbols to decode"
-    : "Letters, numbers & punctuation are welcome";
-  outputHint.innerHTML = reversed
-    ? "ᔑ = A &nbsp;·&nbsp; ʖ = B &nbsp;·&nbsp; ᓵ = C"
-    : "A = ᔑ &nbsp;·&nbsp; B = ʖ &nbsp;·&nbsp; C = ᓵ";
+  updateModeLabels();
   updateTranslation();
 }
 
 function renderAlphabet() {
   const fragment = document.createDocumentFragment();
-  for (const [letter, glyph] of Object.entries(alphabet)) {
+  const currentAlphabet = isMorseMode() ? morseAlphabet : alphabet;
+  for (const [letter, glyph] of Object.entries(currentAlphabet).filter(([letter]) =>
+    /^[A-Z]$/.test(letter),
+  )) {
     const card = document.createElement("div");
     card.className = "letter-card";
     card.setAttribute("aria-label", `${letter} translates to ${glyph}`);
@@ -118,7 +234,7 @@ function renderAlphabet() {
     card.append(symbol, label);
     fragment.append(card);
   }
-  alphabetGrid.append(fragment);
+  alphabetGrid.replaceChildren(fragment);
 }
 
 document.querySelector("#swap-button").addEventListener("click", () => {
@@ -136,6 +252,12 @@ document.querySelector("#clear-button").addEventListener("click", () => {
 });
 
 source.addEventListener("input", updateTranslation);
+
+modeSelect.addEventListener("change", () => {
+  updateModeLabels();
+  renderAlphabet();
+  updateTranslation();
+});
 
 document.querySelectorAll(".example-chip").forEach((button) => {
   button.addEventListener("click", () => {
@@ -162,5 +284,6 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
+updateModeLabels();
 renderAlphabet();
 updateTranslation();
