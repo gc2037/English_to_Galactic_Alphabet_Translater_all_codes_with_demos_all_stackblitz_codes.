@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Translate English to the Minecraft enchanting-table Galactic alphabet and back."
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>Galactic — English to Galactic Alphabet Translator</title>
+    <link rel="icon" href="data:," />
+    <style>
+:root {
+  color-scheme: dark;
+  --background: #101116;
+  --surface: #18191f;
+  --surface-raised: #1d1e25;
+  --border: #2a2b33;
+  --muted: #898a96;
+  --text: #f2f1f5;
+  --accent: #c3f56a;
+  --accent-ink: #171b11;
+  --violet: #aaa1ff;
+  --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  --sans: "DM Sans", sans-serif;
+  --display: "Space Grotesk", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 4%, rgb(90 79 133 / 13%), transparent 32rem),
+    var(--background);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.page-shell {
+  width: min(100% - 48px, 1040px);
+  margin: 0 auto;
+}
+
+.topbar {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.brand-period {
+  color: var(--accent);
+}
+
+.top-link {
+  color: #b6b5c0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.top-link span {
+  padding-left: 5px;
+  color: var(--accent);
+}
+
+.top-link:hover,
+.text-action:hover {
+  color: var(--accent);
+}
+
+.hero {
+  max-width: 700px;
+  margin: 83px auto 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.status-dot,
+.live-badge span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgb(195 245 106 / 55%);
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin: 19px 0 15px;
+  font-family: var(--display);
+  font-size: clamp(42px, 6.4vw, 66px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.06;
+}
+
+h1 span {
+  color: var(--violet);
+}
+
+.hero-copy {
+  max-width: 470px;
+  margin: 0 auto;
+  color: #a4a4b0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.translator-card {
+  overflow: hidden;
+  border: 1px solid #30313b;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgb(29 30 38 / 95%), rgb(22 23 29 / 97%));
+  box-shadow: 0 26px 70px rgb(0 0 0 / 24%);
+}
+
+.translator-heading {
+  min-height: 60px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.direction-label,
+.swap-button {
+  display: flex;
+  align-items: center;
+}
+
+.direction-label {
+  gap: 10px;
+  color: #e2e0eb;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.075em;
+}
+
+.direction-icon {
+  color: var(--violet);
+  font-size: 20px;
+}
+
+.arrow {
+  padding: 0 7px;
+  color: var(--accent);
+}
+
+.swap-button {
+  min-height: 34px;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid #373842;
+  border-radius: 6px;
+  background: #22232a;
+  color: #c1c0cc;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  transition: border-color 140ms, color 140ms, background 140ms;
+}
+
+.swap-button span:first-child {
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.swap-button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.translation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.text-panel {
+  min-width: 0;
+  min-height: 228px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 14px;
+}
+
+.input-panel {
+  border-right: 1px solid var(--border);
+}
+
+.panel-topline,
+.panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-topline {
+  color: #9c9ba8;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.text-action {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #8c8c99;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 132px;
+  padding: 21px 0 14px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+textarea::placeholder {
+  color: #696a75;
+}
+
+.panel-footer {
+  min-height: 20px;
+  color: #797a87;
+  font-size: 10px;
+}
+
+.counter {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.live-badge span {
+  width: 5px;
+  height: 5px;
+}
+
+.output-text {
+  flex: 1;
+  min-height: 132px;
+  padding: 18px 0 14px;
+  overflow-wrap: anywhere;
+  color: #d3cbff;
+  font-family: var(--display), sans-serif;
+  font-size: 24px;
+  line-height: 1.65;
+}
+
+.output-placeholder {
+  color: #696a75;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.output-text.is-galactic {
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+
+.copy-button {
+  padding: 4px 0 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.copy-button:disabled {
+  color: #696a75;
+  cursor: not-allowed;
+}
+
+.copy-button:not(:disabled):hover {
+  color: #e2ffae;
+}
+
+.example-row {
+  min-height: 56px;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  background: rgb(12 13 17 / 22%);
+}
+
+.example-label {
+  margin-right: 4px;
+  color: #797a87;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.example-chip {
+  padding: 6px 9px;
+  border: 1px solid #353640;
+  border-radius: 5px;
+  background: #202128;
+  color: #c5c4d0;
+  cursor: pointer;
+  font-size: 10px;
+  transition: border-color 140ms, color 140ms;
+}
+
+.example-chip:hover {
+  border-color: #7770b9;
+  color: var(--text);
+}
+
+.alphabet-section {
+  padding: 86px 0 48px;
+  scroll-margin-top: 28px;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-eyebrow {
+  margin-bottom: 9px;
+  color: var(--violet);
+}
+
+h2 {
+  margin-bottom: 0;
+  font-family: var(--display);
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.section-heading p {
+  margin-bottom: 3px;
+  color: #8f8f9b;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.letter-card {
+  min-height: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid #292a32;
+  border-radius: 7px;
+  background: #17181e;
+}
+
+.letter-card span:first-child {
+  color: #d0caff;
+  font-family: var(--display), sans-serif;
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.letter-card span:last-child {
+  color: #858591;
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.note-card {
+  padding: 17px 19px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #302f43;
+  border-radius: 8px;
+  background: rgb(36 34 52 / 54%);
+}
+
+.note-icon {
+  padding-top: 1px;
+  color: var(--violet);
+  font-size: 16px;
+}
+
+.note-card p {
+  margin: 0;
+  color: #aaa9b7;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.note-card strong {
+  color: #e2dfff;
+  font-weight: 600;
+}
+
+.footer {
+  min-height: 77px;
+  margin-top: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+  color: #767782;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+}
+
+.footer-star {
+  padding-left: 4px;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100% - 32px, 560px);
+  }
+
+  .hero {
+    margin-top: 64px;
+  }
+
+  .translation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .input-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .text-panel {
+    min-height: 205px;
+  }
+
+  .example-row {
+    padding: 13px 16px;
+  }
+
+  .example-label {
+    width: 100%;
+  }
+
+  .alphabet-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .page-shell {
+    width: calc(100% - 24px);
+  }
+
+  .topbar {
+    height: 66px;
+  }
+
+  .hero {
+    margin: 53px auto 33px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .hero-copy {
+    font-size: 13px;
+  }
+
+  .translator-heading {
+    padding: 0 14px;
+  }
+
+  .direction-label {
+    gap: 6px;
+    font-size: 9px;
+  }
+
+  .swap-label {
+    display: none;
+  }
+
+  .swap-button {
+    width: 35px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .text-panel {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .panel-footer {
+    font-size: 9px;
+  }
+
+  .alphabet-section {
+    padding-top: 66px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .section-heading p {
+    text-align: left;
+  }
+
+  .alphabet-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .letter-card {
+    min-height: 68px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Galactic Translator home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>GALACTIC<span class="brand-period">.</span></span>
+        </a>
+        <a class="top-link" href="#alphabet">Alphabet key <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="status-dot"></span> A FIELD GUIDE TO THE UNKNOWN</div>
+          <h1 id="page-title">Words from one world.<br /><span>Written for another.</span></h1>
+          <p class="hero-copy">
+            Turn ordinary English into the Galactic alphabet—and decode it right back.
+            Your message never leaves this page.
+          </p>
+        </section>
+
+        <section class="translator-card" aria-label="Translator">
+          <div class="translator-heading">
+            <div class="direction-label">
+              <span class="direction-icon" aria-hidden="true">⌁</span>
+              <span id="direction-title">ENGLISH <span class="arrow">→</span> GALACTIC</span>
+            </div>
+            <button class="swap-button" id="swap-button" type="button" aria-label="Swap translation direction">
+              <span aria-hidden="true">⇄</span>
+              <span class="swap-label">SWAP</span>
+            </button>
+          </div>
+
+          <div class="translation-grid">
+            <div class="text-panel input-panel">
+              <div class="panel-topline">
+                <label for="source-text" id="source-label">YOUR MESSAGE</label>
+                <button class="text-action" id="clear-button" type="button">CLEAR</button>
+              </div>
+              <textarea
+                id="source-text"
+                maxlength="2000"
+                placeholder="Type something to translate..."
+                spellcheck="false"
+                aria-describedby="input-hint"
+              ></textarea>
+              <div class="panel-footer">
+                <span id="input-hint">Letters, numbers &amp; punctuation are welcome</span>
+                <span class="counter"><span id="char-count">0</span> / 2,000</span>
+              </div>
+            </div>
+
+            <div class="text-panel output-panel">
+              <div class="panel-topline">
+                <span id="result-label">GALACTIC TRANSLATION</span>
+                <span class="live-badge"><span></span> LIVE</span>
+              </div>
+              <div class="output-text" id="result-text" role="status" aria-live="polite">
+                <span class="output-placeholder">Your translation will appear here...</span>
+              </div>
+              <div class="panel-footer">
+                <span id="output-hint">A = ᔑ &nbsp;·&nbsp; B = ʖ &nbsp;·&nbsp; C = ᓵ</span>
+                <button class="copy-button" id="copy-button" type="button" disabled>
+                  <span aria-hidden="true">▢</span> <span id="copy-label">COPY</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-row">
+            <span class="example-label">TRY A TRANSMISSION</span>
+            <button type="button" class="example-chip" data-example="Hello, world!">Hello, world!</button>
+            <button type="button" class="example-chip" data-example="The stars are calling.">The stars are calling.</button>
+            <button type="button" class="example-chip" data-example="Take me to the moon">Take me to the moon</button>
+          </div>
+        </section>
+
+        <section class="alphabet-section" id="alphabet" aria-labelledby="alphabet-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow">THE DECODER RING</div>
+              <h2 id="alphabet-title">Know your symbols.</h2>
+            </div>
+            <p>Every letter has its match.<br />Spaces and punctuation stay as they are.</p>
+          </div>
+          <div class="alphabet-grid" id="alphabet-grid" aria-label="English to Galactic alphabet key"></div>
+        </section>
+
+        <section class="note-card">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p><strong>A note from Earth</strong><br />This is a playful substitution cipher inspired by the Minecraft enchanting-table alphabet. It’s perfect for puzzles and messages—not for keeping secrets.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>MADE FOR CURIOUS MINDS <span class="footer-star">✳</span></span>
+        <span>NO TRANSLATION. JUST TRANSFORMATION.</span>
+      </footer>
+    </div>
+  <script>
+const alphabet = {
+  A: "ᔑ",
+  B: "ʖ",
+  C: "ᓵ",
+  D: "↸",
+  E: "ᒷ",
+  F: "⎓",
+  G: "⊣",
+  H: "⍑",
+  I: "╎",
+  J: "⋮",
+  K: "ꖌ",
+  L: "ꖎ",
+  M: "ᒲ",
+  N: "リ",
+  O: "𝙹",
+  P: "!¡",
+  Q: "ᑑ",
+  R: "∷",
+  S: "ᓭ",
+  T: "ℸ",
+  U: "⚍",
+  V: "⍊",
+  W: "∴",
+  X: "̇/",
+  Y: "||",
+  Z: "ᔭ",
+};
+
+const source = document.querySelector("#source-text");
+const result = document.querySelector("#result-text");
+const count = document.querySelector("#char-count");
+const copyButton = document.querySelector("#copy-button");
+const copyLabel = document.querySelector("#copy-label");
+const directionTitle = document.querySelector("#direction-title");
+const sourceLabel = document.querySelector("#source-label");
+const resultLabel = document.querySelector("#result-label");
+const inputHint = document.querySelector("#input-hint");
+const outputHint = document.querySelector("#output-hint");
+const alphabetGrid = document.querySelector("#alphabet-grid");
+let isReversed = false;
+let copyResetTimer;
+
+const reverseAlphabet = Object.fromEntries(
+  Object.entries(alphabet).map(([letter, glyph]) => [glyph, letter]),
+);
+const reverseTokens = Object.keys(reverseAlphabet).sort((a, b) => b.length - a.length);
+
+function toGalactic(text) {
+  return Array.from(text, (character) => alphabet[character.toUpperCase()] ?? character).join("");
+}
+
+function toEnglish(text) {
+  let decoded = "";
+
+  for (let index = 0; index < text.length; ) {
+    const token = reverseTokens.find((glyph) => text.startsWith(glyph, index));
+
+    if (token) {
+      decoded += reverseAlphabet[token];
+      index += token.length;
+      continue;
+    }
+
+    const character = String.fromCodePoint(text.codePointAt(index));
+    decoded += character;
+    index += character.length;
+  }
+
+  return decoded;
+}
+
+function updateTranslation() {
+  const text = source.value;
+  const translated = isReversed ? toEnglish(text) : toGalactic(text);
+  count.textContent = text.length.toLocaleString();
+  copyButton.disabled = translated.length === 0;
+  copyLabel.textContent = "COPY";
+  window.clearTimeout(copyResetTimer);
+
+  if (!text) {
+    result.classList.remove("is-galactic");
+    result.innerHTML = '<span class="output-placeholder">Your translation will appear here...</span>';
+    return;
+  }
+
+  result.textContent = translated;
+  result.classList.toggle("is-galactic", !isReversed);
+}
+
+function setDirection(reversed) {
+  isReversed = reversed;
+  directionTitle.innerHTML = reversed
+    ? 'GALACTIC <span class="arrow">→</span> ENGLISH'
+    : 'ENGLISH <span class="arrow">→</span> GALACTIC';
+  sourceLabel.textContent = reversed ? "GALACTIC MESSAGE" : "YOUR MESSAGE";
+  resultLabel.textContent = reversed ? "ENGLISH TRANSLATION" : "GALACTIC TRANSLATION";
+  source.placeholder = reversed ? "Paste Galactic symbols to decode..." : "Type something to translate...";
+  inputHint.textContent = reversed
+    ? "Paste Galactic symbols to decode"
+    : "Letters, numbers & punctuation are welcome";
+  outputHint.innerHTML = reversed
+    ? "ᔑ = A &nbsp;·&nbsp; ʖ = B &nbsp;·&nbsp; ᓵ = C"
+    : "A = ᔑ &nbsp;·&nbsp; B = ʖ &nbsp;·&nbsp; C = ᓵ";
+  updateTranslation();
+}
+
+function renderAlphabet() {
+  const fragment = document.createDocumentFragment();
+  for (const [letter, glyph] of Object.entries(alphabet)) {
+    const card = document.createElement("div");
+    card.className = "letter-card";
+    card.setAttribute("aria-label", `${letter} translates to ${glyph}`);
+    const symbol = document.createElement("span");
+    symbol.textContent = glyph;
+    const label = document.createElement("span");
+    label.textContent = letter;
+    card.append(symbol, label);
+    fragment.append(card);
+  }
+  alphabetGrid.append(fragment);
+}
+
+document.querySelector("#swap-button").addEventListener("click", () => {
+  const currentText = source.value ? result.textContent : "";
+  setDirection(!isReversed);
+  source.value = currentText;
+  updateTranslation();
+  source.focus();
+});
+
+document.querySelector("#clear-button").addEventListener("click", () => {
+  source.value = "";
+  updateTranslation();
+  source.focus();
+});
+
+source.addEventListener("input", updateTranslation);
+
+document.querySelectorAll(".example-chip").forEach((button) => {
+  button.addEventListener("click", () => {
+    source.value = button.dataset.example;
+    setDirection(false);
+    source.focus();
+  });
+});
+
+copyButton.addEventListener("click", async () => {
+  if (!result.textContent || copyButton.disabled) return;
+
+  try {
+    await navigator.clipboard.writeText(result.textContent);
+    copyLabel.textContent = "COPIED!";
+    copyResetTimer = window.setTimeout(() => {
+      copyLabel.textContent = "COPY";
+    }, 1400);
+  } catch (error) {
+    copyLabel.textContent = "COPY FAILED";
+    copyResetTimer = window.setTimeout(() => {
+      copyLabel.textContent = "COPY";
+    }, 1800);
+  }
+});
+
+renderAlphabet();
+updateTranslation();
+
+</script>
+</body>
+</html>

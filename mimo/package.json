@@ -4,6 +4,7 @@
   "private": true,
   "description": "Mimo-ready HTML, CSS, and JavaScript source with copy controls.",
   "scripts": {
+    "build:combination": "node build-combination.js",
     "start": "node server.js"
   }
 }

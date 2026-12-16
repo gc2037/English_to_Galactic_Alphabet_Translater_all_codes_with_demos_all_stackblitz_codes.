@@ -9,17 +9,24 @@ const copyAllButton = document.querySelector("#copy-all");
 
 async function loadSourceFiles() {
   try {
-    const contents = await Promise.all(
-      sourceFiles.map(async ({ file }) => {
-        const response = await fetch(file);
-        if (!response.ok) throw new Error(`Could not load ${file} (${response.status}).`);
+    const [contents, combination] = await Promise.all([
+      Promise.all(
+        sourceFiles.map(async ({ file }) => {
+          const response = await fetch(file);
+          if (!response.ok) throw new Error(`Could not load ${file} (${response.status}).`);
+          return response.text();
+        }),
+      ),
+      fetch("Combinations.html").then((response) => {
+        if (!response.ok) throw new Error(`Could not load Combinations.html (${response.status}).`);
         return response.text();
       }),
-    );
+    ]);
 
     sourceFiles.forEach(({ target }, index) => {
       document.querySelector(`#${target}`).value = contents[index];
     });
+    document.querySelector("#combination-code").value = combination;
     copyAllButton.disabled = false;
   } catch (error) {
     copyStatus.textContent = `${error.message} Open this page through a local web server.`;

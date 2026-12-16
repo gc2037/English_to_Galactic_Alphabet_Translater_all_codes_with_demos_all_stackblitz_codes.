@@ -9,6 +9,10 @@ This version is deliberately split into the three files used by Mimo's HTML, CSS
 
 `code.html` is a detailed code handoff page. It loads the three files, provides a **Copy** button for each pane, and a **Copy all code** button that combines all three with clear file separators. Serve this folder over HTTP before opening the code page so the browser can read the files. For example, run `npm start` from this folder; it uses only Node.js built-ins and serves on port `3000`.
 
+## Combinations file
+
+`Combinations.html` is the single-file build: the page markup, stylesheet, and application JavaScript are combined into one runnable HTML document. Rebuild it after changing any of the three source files with `npm run build:combination`. The code handoff page includes **Open file** and **Copy combination** controls for this build.
+
 ## What the app demonstrates
 
 - A 26-letter substitution map and reverse lookup
