@@ -47,6 +47,8 @@
                 <option value="binary">Binary</option>
                 <option value="hex">Hexadecimal</option>
                 <option value="base64">Base64</option>
+                <option value="url">URL Encode</option>
+                <option value="rot13">ROT13</option>
               </select>
               <button class="swap-button" id="swap-button" type="button" aria-label="Swap translation direction">
                 <span aria-hidden="true">⇄</span>
@@ -96,6 +98,9 @@
             <button type="button" class="example-chip" data-example="Hello, world!">Hello, world!</button>
             <button type="button" class="example-chip" data-example="The stars are calling.">The stars are calling.</button>
             <button type="button" class="example-chip" data-example="Take me to the moon">Take me to the moon</button>
+            <button type="button" class="example-chip" data-example="Renée, 東京, 🌟">Renée · 東京 · 🌟</button>
+            <button type="button" class="example-chip" data-example="https://example.com/space?q=stars">URL sample</button>
+            <button type="button" class="example-chip" data-example="Meet at 8:30">Numbers &amp; time</button>
           </div>
         </section>
 
@@ -108,6 +113,58 @@
             <p>Every letter has its match.<br />Spaces and punctuation stay as they are.</p>
           </div>
           <div class="alphabet-grid" id="alphabet-grid" aria-label="English to Galactic alphabet key"></div>
+        </section>
+
+        <section class="combinations-section" aria-labelledby="combinations-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow">SIGNAL COMBINATIONS</div>
+              <h2 id="combinations-title">Mix the modes.</h2>
+            </div>
+            <p>Chain any format.<br />Decode in the matching direction.</p>
+          </div>
+          <div class="combination-grid">
+            <article class="combination-card">
+              <span>01 / CLASSIC</span>
+              <strong>Galactic + Morse</strong>
+              <p>Write visual Galactic glyphs or switch to dot-and-dash Morse transmission.</p>
+            </article>
+            <article class="combination-card">
+              <span>02 / MACHINE</span>
+              <strong>Binary + Hex</strong>
+              <p>Convert Unicode text to bytes, then choose 8-bit binary or hexadecimal.</p>
+            </article>
+            <article class="combination-card">
+              <span>03 / TEXT</span>
+              <strong>Base64 + URL</strong>
+              <p>Produce portable text for APIs, links, and Unicode-safe data transport.</p>
+            </article>
+            <article class="combination-card">
+              <span>04 / ACCESSIBLE</span>
+              <strong>Latin + Unicode</strong>
+              <p>Accented Latin letters normalize for Galactic while unsupported symbols remain intact.</p>
+            </article>
+            <article class="combination-card">
+              <span>05 / REVERSIBLE</span>
+              <strong>ROT13</strong>
+              <p>Rotate each Latin letter by 13 places. The same operation decodes it.</p>
+            </article>
+            <article class="combination-card">
+              <span>06 / PRIVATE</span>
+              <strong>Local only</strong>
+              <p>Every conversion runs in your browser. Nothing is uploaded or stored.</p>
+            </article>
+          </div>
+          <div class="code-guide" aria-label="Code reference">
+            <div class="code-guide-grid">
+              <div class="code-guide-item"><strong>Galactic</strong><code>A = ᔑ · SPACE = preserved</code></div>
+              <div class="code-guide-item"><strong>Morse</strong><code>A = .- · WORD = /</code></div>
+              <div class="code-guide-item"><strong>Binary</strong><code>A = 01000001 · UTF-8</code></div>
+              <div class="code-guide-item"><strong>Hexadecimal</strong><code>A = 41 · UTF-8 bytes</code></div>
+              <div class="code-guide-item"><strong>Base64</strong><code>A = QQ== · Unicode-safe</code></div>
+              <div class="code-guide-item"><strong>URL / ROT13</strong><code>space = %20 · A = N</code></div>
+            </div>
+          </div>
         </section>
 
         <section class="note-card">

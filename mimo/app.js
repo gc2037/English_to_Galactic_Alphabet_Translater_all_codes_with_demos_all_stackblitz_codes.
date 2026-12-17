@@ -112,7 +112,7 @@ function isMorseMode() {
 }
 
 function isCodeMode() {
-  return ["binary", "hex", "base64"].includes(modeSelect.value);
+  return ["binary", "hex", "base64", "url", "rot13"].includes(modeSelect.value);
 }
 
 const latinFallback = {
@@ -235,6 +235,25 @@ function fromBase64(text) {
   }
 }
 
+function toRot13(text) {
+  return text.replace(/[A-Za-z]/g, (character) => {
+    const base = character >= "a" ? 97 : 65;
+    return String.fromCharCode(((character.charCodeAt(0) - base + 13) % 26) + base);
+  });
+}
+
+function toUrl(text) {
+  return encodeURIComponent(text);
+}
+
+function fromUrl(text) {
+  try {
+    return decodeURIComponent(text.trim());
+  } catch {
+    return "Invalid URL-encoded code";
+  }
+}
+
 function updateTranslation() {
   const text = source.value;
   let translated;
@@ -243,6 +262,8 @@ function updateTranslation() {
     else if (modeSelect.value === "binary") translated = fromBinary(text);
     else if (modeSelect.value === "hex") translated = fromHex(text);
     else if (modeSelect.value === "base64") translated = fromBase64(text);
+    else if (modeSelect.value === "url") translated = fromUrl(text);
+    else if (modeSelect.value === "rot13") translated = toRot13(text);
     else translated = toEnglish(text);
   } else if (isMorseMode()) {
     translated = toMorse(text);
@@ -252,6 +273,10 @@ function updateTranslation() {
     translated = toHex(text);
   } else if (modeSelect.value === "base64") {
     translated = toBase64(text);
+  } else if (modeSelect.value === "url") {
+    translated = toUrl(text);
+  } else if (modeSelect.value === "rot13") {
+    translated = toRot13(text);
   } else {
     translated = toGalactic(text);
   }
@@ -278,6 +303,8 @@ function updateModeLabels() {
     binary: "BINARY",
     hex: "HEX",
     base64: "BASE64",
+    url: "URL",
+    rot13: "ROT13",
   };
   const modeName = isMorseMode() ? "MORSE" : codeModeNames[modeSelect.value] ?? "GALACTIC";
   directionTitle.innerHTML = isReversed
@@ -306,6 +333,14 @@ function updateModeLabels() {
     source.placeholder = isReversed ? "Paste Base64 code..." : "Type any Unicode text...";
     inputHint.textContent = "Unicode-safe Base64";
     outputHint.textContent = isReversed ? "QQ== = A" : "A = QQ==";
+  } else if (modeSelect.value === "url") {
+    source.placeholder = isReversed ? "Paste URL-encoded text..." : "Type text or a URL...";
+    inputHint.textContent = "Percent-encoded UTF-8";
+    outputHint.textContent = isReversed ? "%20 = space" : "A = A";
+  } else if (modeSelect.value === "rot13") {
+    source.placeholder = isReversed ? "Paste ROT13 text..." : "Type text to rotate...";
+    inputHint.textContent = "Latin letters shift 13 places";
+    outputHint.textContent = "A ⇄ N · ROT13 is reversible";
   } else {
     source.placeholder = isReversed ? "Paste Galactic symbols to decode..." : "Type something to translate...";
     inputHint.textContent = isReversed
