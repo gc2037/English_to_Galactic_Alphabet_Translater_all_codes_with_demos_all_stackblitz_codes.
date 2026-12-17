@@ -28,7 +28,8 @@
         const alphabet = { A:"ᔑ",B:"ʖ",C:"ᓵ",D:"↸",E:"ᒷ",F:"⎓",G:"⊣",H:"⍑",I:"╎",J:"⋮",K:"ꖌ",L:"ꖎ",M:"ᒲ",N:"リ",O:"𝙹",P:"!¡",Q:"ᑑ",R:"∷",S:"ᓭ",T:"ℸ",U:"⚍",V:"⍊",W:"∴",X:"̇/",Y:"||",Z:"ᔭ" };
         document.querySelectorAll(".demo-card").forEach((card) => {
           const source = card.dataset.source;
-          const output = Array.from(source, (character) => alphabet[character.toUpperCase()] ?? character).join("");
+          const normalized = source.normalize("NFKD").replace(/\p{M}+/gu, "");
+          const output = Array.from(normalized, (character) => alphabet[character.toUpperCase()] ?? character).join("");
           card.querySelector(".demo-output").textContent = output;
           card.querySelector(".copy-demo").addEventListener("click", async () => {
             try {
@@ -69,10 +70,10 @@
             <div class="demo-actions"><button class="copy-demo" type="button">COPY GLYPHS</button><a href="index.html">TRY IT</a></div>
             <p class="demo-status" aria-live="polite"></p>
           </article>
-          <article class="demo-card" data-source="Meet me at 8!">
+          <article class="demo-card" data-source="Renée, meet me at 8!">
             <span class="demo-number">DEMO 03 · NUMBERS</span>
             <h2>A rendezvous</h2>
-            <div class="demo-source">Meet me at 8!</div>
+            <div class="demo-source">Renée, meet me at 8!</div>
             <div class="demo-output" aria-live="polite"></div>
             <div class="demo-actions"><button class="copy-demo" type="button">COPY GLYPHS</button><a href="index.html">TRY IT</a></div>
             <p class="demo-status" aria-live="polite"></p>

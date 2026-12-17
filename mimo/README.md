@@ -17,6 +17,8 @@ This version is deliberately split into the three files used by Mimo's HTML, CSS
 
 - A 26-letter substitution map and reverse lookup
 - English-to-Morse encoding with letter, word, number, and common punctuation codes
+- Binary, hexadecimal, and Unicode-safe Base64 conversion modes
+- Latin accent and full-width character normalization
 - Live input events and a character counter
 - Preserving spaces, punctuation, and numbers
 - Swapping direction without losing the current message

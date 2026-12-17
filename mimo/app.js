@@ -111,8 +111,32 @@ function isMorseMode() {
   return modeSelect.value === "morse";
 }
 
+function isCodeMode() {
+  return ["binary", "hex", "base64"].includes(modeSelect.value);
+}
+
+const latinFallback = {
+  Á: "A", À: "A", Â: "A", Ä: "A", Ã: "A", Å: "A", Æ: "AE", Ç: "C", É: "E", È: "E",
+  Ê: "E", Ë: "E", Í: "I", Ì: "I", Î: "I", Ï: "I", Ñ: "N", Ó: "O", Ò: "O", Ô: "O",
+  Ö: "O", Õ: "O", Ø: "O", Ú: "U", Ù: "U", Û: "U", Ü: "U", Ý: "Y", Ÿ: "Y", ß: "SS",
+  Ā: "A", Ă: "A", Ą: "A", Ć: "C", Č: "C", Ď: "D", Đ: "D", Ė: "E", Ę: "E", Ě: "E",
+  Ğ: "G", Ģ: "G", İ: "I", Ī: "I", Ķ: "K", Ĺ: "L", Ļ: "L", Ł: "L", Ń: "N", Ņ: "N",
+  Ň: "N", Ō: "O", Ő: "O", Œ: "OE", ŕ: "R", ŗ: "R", Ś: "S", Š: "S", Ş: "S", Ť: "T",
+  Ū: "U", Ŭ: "U", Ů: "U", Ű: "U", Ų: "U", Ŵ: "W", Ŷ: "Y", Ž: "Z",
+};
+
+function normalizeForGalactic(text) {
+  return Array.from(text, (character) => {
+    const fallback = latinFallback[character.toUpperCase()];
+    if (fallback) return fallback;
+    return character.normalize("NFKD").replace(/\p{M}+/gu, "");
+  }).join("");
+}
+
 function toGalactic(text) {
-  return Array.from(text, (character) => alphabet[character.toUpperCase()] ?? character).join("");
+  return Array.from(normalizeForGalactic(text), (character) =>
+    alphabet[character.toUpperCase()] ?? character,
+  ).join("");
 }
 
 function toMorse(text) {
@@ -160,15 +184,77 @@ function fromMorse(text) {
     .join(" ");
 }
 
+function toBinary(text) {
+  return Array.from(new TextEncoder().encode(text), (byte) =>
+    byte.toString(2).padStart(8, "0"),
+  ).join(" ");
+}
+
+function fromBinary(text) {
+  const bytes = text
+    .trim()
+    .split(/[\s]+/)
+    .filter(Boolean)
+    .map((code) => {
+      if (!/^[01]{8}$/.test(code)) return null;
+      return Number.parseInt(code, 2);
+    });
+  if (bytes.some((byte) => byte === null)) return "Invalid 8-bit binary code";
+  return new TextDecoder().decode(Uint8Array.from(bytes));
+}
+
+function toHex(text) {
+  return Array.from(new TextEncoder().encode(text), (byte) =>
+    byte.toString(16).padStart(2, "0").toUpperCase(),
+  ).join(" ");
+}
+
+function fromHex(text) {
+  const clean = text.trim().replace(/0x/gi, "").replace(/[\s,:-]/g, "");
+  if (!/^(?:[0-9A-Fa-f]{2})+$/.test(clean)) return "Invalid hexadecimal code";
+  const bytes = clean.match(/.{2}/g).map((code) => Number.parseInt(code, 16));
+  return new TextDecoder().decode(Uint8Array.from(bytes));
+}
+
+function toBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte);
+  });
+  return btoa(binary);
+}
+
+function fromBase64(text) {
+  try {
+    const binary = atob(text.trim());
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  } catch {
+    return "Invalid Base64 code";
+  }
+}
+
 function updateTranslation() {
   const text = source.value;
-  const translated = isReversed
-    ? isMorseMode()
-      ? fromMorse(text)
-      : toEnglish(text)
-    : isMorseMode()
-      ? toMorse(text)
-      : toGalactic(text);
+  let translated;
+  if (isReversed) {
+    if (isMorseMode()) translated = fromMorse(text);
+    else if (modeSelect.value === "binary") translated = fromBinary(text);
+    else if (modeSelect.value === "hex") translated = fromHex(text);
+    else if (modeSelect.value === "base64") translated = fromBase64(text);
+    else translated = toEnglish(text);
+  } else if (isMorseMode()) {
+    translated = toMorse(text);
+  } else if (modeSelect.value === "binary") {
+    translated = toBinary(text);
+  } else if (modeSelect.value === "hex") {
+    translated = toHex(text);
+  } else if (modeSelect.value === "base64") {
+    translated = toBase64(text);
+  } else {
+    translated = toGalactic(text);
+  }
   count.textContent = text.length.toLocaleString();
   copyButton.disabled = translated.length === 0;
   copyLabel.textContent = "COPY";
@@ -181,11 +267,19 @@ function updateTranslation() {
   }
 
   result.textContent = translated;
-  result.classList.toggle("is-galactic", !isReversed && !isMorseMode());
+  result.classList.toggle(
+    "is-galactic",
+    !isReversed && modeSelect.value === "galactic",
+  );
 }
 
 function updateModeLabels() {
-  const modeName = isMorseMode() ? "MORSE" : "GALACTIC";
+  const codeModeNames = {
+    binary: "BINARY",
+    hex: "HEX",
+    base64: "BASE64",
+  };
+  const modeName = isMorseMode() ? "MORSE" : codeModeNames[modeSelect.value] ?? "GALACTIC";
   directionTitle.innerHTML = isReversed
     ? `${modeName} <span class="arrow">→</span> ENGLISH`
     : `ENGLISH <span class="arrow">→</span> ${modeName}`;
@@ -200,6 +294,18 @@ function updateModeLabels() {
     outputHint.textContent = isReversed
       ? ".- = A   ·   -... = B   ·   -.-. = C"
       : "A = .-   ·   B = -...   ·   C = -.-.";
+  } else if (modeSelect.value === "binary") {
+    source.placeholder = isReversed ? "Paste 8-bit binary code..." : "Type any Unicode text...";
+    inputHint.textContent = "UTF-8 binary · 8 bits per character";
+    outputHint.textContent = isReversed ? "01100001 = a" : "A = 01000001";
+  } else if (modeSelect.value === "hex") {
+    source.placeholder = isReversed ? "Paste hexadecimal code..." : "Type any Unicode text...";
+    inputHint.textContent = "UTF-8 hexadecimal · spaces optional";
+    outputHint.textContent = isReversed ? "61 = a" : "A = 41";
+  } else if (modeSelect.value === "base64") {
+    source.placeholder = isReversed ? "Paste Base64 code..." : "Type any Unicode text...";
+    inputHint.textContent = "Unicode-safe Base64";
+    outputHint.textContent = isReversed ? "QQ== = A" : "A = QQ==";
   } else {
     source.placeholder = isReversed ? "Paste Galactic symbols to decode..." : "Type something to translate...";
     inputHint.textContent = isReversed
@@ -221,6 +327,10 @@ function setDirection(reversed) {
 function renderAlphabet() {
   const fragment = document.createDocumentFragment();
   const currentAlphabet = isMorseMode() ? morseAlphabet : alphabet;
+  if (isCodeMode()) {
+    alphabetGrid.replaceChildren();
+    return;
+  }
   for (const [letter, glyph] of Object.entries(currentAlphabet).filter(([letter]) =>
     /^[A-Z]$/.test(letter),
   )) {
