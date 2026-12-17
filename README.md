@@ -11,4 +11,4 @@ Open `index.html` in a modern browser, or serve the repository with any static w
 - **StackBlitz:** Import [`stackblitz/`](stackblitz/README.md) as a Node.js project. It includes all app files, a zero-dependency `npm start` server, and three demos in `demos.html`.
 - **Mimo:** Use the separate [`mimo/`](mimo/README.md) HTML, CSS, and JavaScript files in their matching editor panes. Run `npm start` from that folder and open `code.html` for individual **Copy** buttons and **Copy all code**.
 
-The translator includes live two-way conversion, copy/clear controls, example messages, and the complete A–Z key. The Galactic alphabet is a playful substitution cipher, not encryption.
+The translator includes live two-way conversion, copy/clear controls, example messages, and the complete A–Z key. Latin text with accents and full-width characters is normalized before translation, while other Unicode characters are preserved rather than deleted. The Galactic alphabet is a playful substitution cipher, not encryption.

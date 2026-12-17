@@ -47,7 +47,8 @@ const reverseAlphabet = Object.fromEntries(
 const reverseTokens = Object.keys(reverseAlphabet).sort((a, b) => b.length - a.length);
 
 function toGalactic(text) {
-  return Array.from(text, (character) => alphabet[character.toUpperCase()] ?? character).join("");
+  const normalized = text.normalize("NFKD").replace(/\p{M}+/gu, "");
+  return Array.from(normalized, (character) => alphabet[character.toUpperCase()] ?? character).join("");
 }
 
 function toEnglish(text) {
