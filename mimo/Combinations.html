@@ -413,6 +413,88 @@ textarea::placeholder {
   color: var(--text);
 }
 
+.combinations-section {
+  padding: 48px 0 20px;
+}
+
+.combination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.combination-card,
+.code-guide {
+  border: 1px solid #292a32;
+  border-radius: 8px;
+  background: #17181e;
+}
+
+.combination-card {
+  min-height: 118px;
+  padding: 18px;
+}
+
+.combination-card span {
+  display: block;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.combination-card strong {
+  display: block;
+  margin: 12px 0 7px;
+  color: #ddd9ff;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.combination-card p {
+  margin: 0;
+  color: #92929f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.code-guide {
+  margin-top: 10px;
+  padding: 18px;
+}
+
+.code-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.code-guide-item {
+  padding: 12px;
+  border: 1px solid #24252c;
+  border-radius: 6px;
+  background: #111219;
+}
+
+.code-guide-item strong,
+.code-guide-item code {
+  display: block;
+}
+
+.code-guide-item strong {
+  color: #ddd9ff;
+  font-size: 12px;
+}
+
+.code-guide-item code {
+  margin-top: 7px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
 .alphabet-section {
   padding: 86px 0 48px;
   scroll-margin-top: 28px;
@@ -564,6 +646,11 @@ h2 {
   .alphabet-grid {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
+
+  .combination-grid,
+  .code-guide-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 420px) {
@@ -706,6 +793,8 @@ h2 {
                 <option value="binary">Binary</option>
                 <option value="hex">Hexadecimal</option>
                 <option value="base64">Base64</option>
+                <option value="url">URL Encode</option>
+                <option value="rot13">ROT13</option>
               </select>
               <button class="swap-button" id="swap-button" type="button" aria-label="Swap translation direction">
                 <span aria-hidden="true">⇄</span>
@@ -755,6 +844,9 @@ h2 {
             <button type="button" class="example-chip" data-example="Hello, world!">Hello, world!</button>
             <button type="button" class="example-chip" data-example="The stars are calling.">The stars are calling.</button>
             <button type="button" class="example-chip" data-example="Take me to the moon">Take me to the moon</button>
+            <button type="button" class="example-chip" data-example="Renée, 東京, 🌟">Renée · 東京 · 🌟</button>
+            <button type="button" class="example-chip" data-example="https://example.com/space?q=stars">URL sample</button>
+            <button type="button" class="example-chip" data-example="Meet at 8:30">Numbers &amp; time</button>
           </div>
         </section>
 
@@ -767,6 +859,58 @@ h2 {
             <p>Every letter has its match.<br />Spaces and punctuation stay as they are.</p>
           </div>
           <div class="alphabet-grid" id="alphabet-grid" aria-label="English to Galactic alphabet key"></div>
+        </section>
+
+        <section class="combinations-section" aria-labelledby="combinations-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow">SIGNAL COMBINATIONS</div>
+              <h2 id="combinations-title">Mix the modes.</h2>
+            </div>
+            <p>Chain any format.<br />Decode in the matching direction.</p>
+          </div>
+          <div class="combination-grid">
+            <article class="combination-card">
+              <span>01 / CLASSIC</span>
+              <strong>Galactic + Morse</strong>
+              <p>Write visual Galactic glyphs or switch to dot-and-dash Morse transmission.</p>
+            </article>
+            <article class="combination-card">
+              <span>02 / MACHINE</span>
+              <strong>Binary + Hex</strong>
+              <p>Convert Unicode text to bytes, then choose 8-bit binary or hexadecimal.</p>
+            </article>
+            <article class="combination-card">
+              <span>03 / TEXT</span>
+              <strong>Base64 + URL</strong>
+              <p>Produce portable text for APIs, links, and Unicode-safe data transport.</p>
+            </article>
+            <article class="combination-card">
+              <span>04 / ACCESSIBLE</span>
+              <strong>Latin + Unicode</strong>
+              <p>Accented Latin letters normalize for Galactic while unsupported symbols remain intact.</p>
+            </article>
+            <article class="combination-card">
+              <span>05 / REVERSIBLE</span>
+              <strong>ROT13</strong>
+              <p>Rotate each Latin letter by 13 places. The same operation decodes it.</p>
+            </article>
+            <article class="combination-card">
+              <span>06 / PRIVATE</span>
+              <strong>Local only</strong>
+              <p>Every conversion runs in your browser. Nothing is uploaded or stored.</p>
+            </article>
+          </div>
+          <div class="code-guide" aria-label="Code reference">
+            <div class="code-guide-grid">
+              <div class="code-guide-item"><strong>Galactic</strong><code>A = ᔑ · SPACE = preserved</code></div>
+              <div class="code-guide-item"><strong>Morse</strong><code>A = .- · WORD = /</code></div>
+              <div class="code-guide-item"><strong>Binary</strong><code>A = 01000001 · UTF-8</code></div>
+              <div class="code-guide-item"><strong>Hexadecimal</strong><code>A = 41 · UTF-8 bytes</code></div>
+              <div class="code-guide-item"><strong>Base64</strong><code>A = QQ== · Unicode-safe</code></div>
+              <div class="code-guide-item"><strong>URL / ROT13</strong><code>space = %20 · A = N</code></div>
+            </div>
+          </div>
         </section>
 
         <section class="note-card">
@@ -895,7 +1039,7 @@ function isMorseMode() {
 }
 
 function isCodeMode() {
-  return ["binary", "hex", "base64"].includes(modeSelect.value);
+  return ["binary", "hex", "base64", "url", "rot13"].includes(modeSelect.value);
 }
 
 const latinFallback = {
@@ -1018,6 +1162,25 @@ function fromBase64(text) {
   }
 }
 
+function toRot13(text) {
+  return text.replace(/[A-Za-z]/g, (character) => {
+    const base = character >= "a" ? 97 : 65;
+    return String.fromCharCode(((character.charCodeAt(0) - base + 13) % 26) + base);
+  });
+}
+
+function toUrl(text) {
+  return encodeURIComponent(text);
+}
+
+function fromUrl(text) {
+  try {
+    return decodeURIComponent(text.trim());
+  } catch {
+    return "Invalid URL-encoded code";
+  }
+}
+
 function updateTranslation() {
   const text = source.value;
   let translated;
@@ -1026,6 +1189,8 @@ function updateTranslation() {
     else if (modeSelect.value === "binary") translated = fromBinary(text);
     else if (modeSelect.value === "hex") translated = fromHex(text);
     else if (modeSelect.value === "base64") translated = fromBase64(text);
+    else if (modeSelect.value === "url") translated = fromUrl(text);
+    else if (modeSelect.value === "rot13") translated = toRot13(text);
     else translated = toEnglish(text);
   } else if (isMorseMode()) {
     translated = toMorse(text);
@@ -1035,6 +1200,10 @@ function updateTranslation() {
     translated = toHex(text);
   } else if (modeSelect.value === "base64") {
     translated = toBase64(text);
+  } else if (modeSelect.value === "url") {
+    translated = toUrl(text);
+  } else if (modeSelect.value === "rot13") {
+    translated = toRot13(text);
   } else {
     translated = toGalactic(text);
   }
@@ -1061,6 +1230,8 @@ function updateModeLabels() {
     binary: "BINARY",
     hex: "HEX",
     base64: "BASE64",
+    url: "URL",
+    rot13: "ROT13",
   };
   const modeName = isMorseMode() ? "MORSE" : codeModeNames[modeSelect.value] ?? "GALACTIC";
   directionTitle.innerHTML = isReversed
@@ -1089,6 +1260,14 @@ function updateModeLabels() {
     source.placeholder = isReversed ? "Paste Base64 code..." : "Type any Unicode text...";
     inputHint.textContent = "Unicode-safe Base64";
     outputHint.textContent = isReversed ? "QQ== = A" : "A = QQ==";
+  } else if (modeSelect.value === "url") {
+    source.placeholder = isReversed ? "Paste URL-encoded text..." : "Type text or a URL...";
+    inputHint.textContent = "Percent-encoded UTF-8";
+    outputHint.textContent = isReversed ? "%20 = space" : "A = A";
+  } else if (modeSelect.value === "rot13") {
+    source.placeholder = isReversed ? "Paste ROT13 text..." : "Type text to rotate...";
+    inputHint.textContent = "Latin letters shift 13 places";
+    outputHint.textContent = "A ⇄ N · ROT13 is reversible";
   } else {
     source.placeholder = isReversed ? "Paste Galactic symbols to decode..." : "Type something to translate...";
     inputHint.textContent = isReversed
