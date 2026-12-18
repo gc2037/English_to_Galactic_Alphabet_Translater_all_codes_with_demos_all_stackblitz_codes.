@@ -96,8 +96,13 @@ const inputHint = document.querySelector("#input-hint");
 const outputHint = document.querySelector("#output-hint");
 const alphabetGrid = document.querySelector("#alphabet-grid");
 const modeSelect = document.querySelector("#mode-select");
+const sourceLanguage = document.querySelector("#source-language");
+const targetLanguage = document.querySelector("#target-language");
+const swapButton = document.querySelector("#swap-button");
 let isReversed = false;
 let copyResetTimer;
+let translationTimer;
+let translationRequest = 0;
 
 const reverseAlphabet = Object.fromEntries(
   Object.entries(alphabet).map(([letter, glyph]) => [glyph, letter]),
@@ -112,7 +117,7 @@ function isMorseMode() {
 }
 
 function isCodeMode() {
-  return ["binary", "hex", "base64", "url", "rot13"].includes(modeSelect.value);
+  return ["languages", "binary", "hex", "base64", "url", "rot13"].includes(modeSelect.value);
 }
 
 const latinFallback = {
@@ -254,10 +259,82 @@ function fromUrl(text) {
   }
 }
 
+async function loadLanguages() {
+  try {
+    const response = await fetch("/api/languages");
+    if (!response.ok) throw new Error("Language list unavailable");
+    const languages = await response.json();
+    const supported = languages
+      .filter((language) => language.code)
+      .sort((a, b) => a.name.localeCompare(b.name));
+    for (const language of supported) {
+      if (language.code !== "en") {
+        targetLanguage.append(new Option(language.name, language.code));
+      }
+      sourceLanguage.append(new Option(language.name, language.code));
+    }
+  } catch {
+    inputHint.textContent = "Run with npm start to load provider-supported languages";
+  }
+}
+
+function updateLanguageLabels() {
+  const sourceName = sourceLanguage.selectedOptions[0]?.text || "Detected language";
+  const targetName = targetLanguage.selectedOptions[0]?.text || "English";
+  directionTitle.textContent = `${sourceName} → ${targetName}`;
+  sourceLabel.textContent = "TEXT TO TRANSLATE";
+  resultLabel.textContent = "REAL-TIME TRANSLATION";
+  source.placeholder = "Type text in any provider-supported language...";
+  inputHint.textContent = "Text is sent to an external translation service";
+  outputHint.textContent = "Source language can be detected automatically";
+}
+
+function updateWorldTranslation(text) {
+  count.textContent = text.length.toLocaleString();
+  window.clearTimeout(translationTimer);
+  translationRequest += 1;
+  const requestId = translationRequest;
+  copyButton.disabled = true;
+  swapButton.disabled = true;
+  if (!text) {
+    swapButton.disabled = false;
+    result.classList.remove("is-galactic");
+    result.innerHTML = '<span class="output-placeholder">Your translation will appear here...</span>';
+    return;
+  }
+  result.classList.remove("is-galactic");
+  result.textContent = "Translating...";
+  translationTimer = window.setTimeout(async () => {
+    try {
+      const response = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q: text, source: sourceLanguage.value, target: targetLanguage.value }),
+      });
+      const data = await response.json();
+      if (requestId !== translationRequest) return;
+      if (!response.ok) throw new Error(data.error || "Translation failed");
+      result.textContent = data.translatedText || "";
+      copyButton.disabled = result.textContent.length === 0;
+      swapButton.disabled = false;
+    } catch (error) {
+      if (requestId !== translationRequest) return;
+      result.textContent = error.message === "Failed to fetch"
+        ? "Translation service unavailable. Run this app with npm start."
+        : error.message;
+      copyButton.disabled = true;
+      swapButton.disabled = false;
+    }
+  }, 350);
+}
+
 function updateTranslation() {
   const text = source.value;
   let translated;
-  if (isReversed) {
+  if (modeSelect.value === "languages") {
+    updateWorldTranslation(text);
+    return;
+  } else if (isReversed) {
     if (isMorseMode()) translated = fromMorse(text);
     else if (modeSelect.value === "binary") translated = fromBinary(text);
     else if (modeSelect.value === "hex") translated = fromHex(text);
@@ -280,6 +357,9 @@ function updateTranslation() {
   } else {
     translated = toGalactic(text);
   }
+  window.clearTimeout(translationTimer);
+  translationRequest += 1;
+  swapButton.disabled = false;
   count.textContent = text.length.toLocaleString();
   copyButton.disabled = translated.length === 0;
   copyLabel.textContent = "COPY";
@@ -299,6 +379,11 @@ function updateTranslation() {
 }
 
 function updateModeLabels() {
+  if (modeSelect.value === "languages") {
+    updateLanguageLabels();
+    alphabetGrid.classList.remove("is-morse");
+    return;
+  }
   const codeModeNames = {
     binary: "BINARY",
     hex: "HEX",
@@ -384,7 +469,14 @@ function renderAlphabet() {
 
 document.querySelector("#swap-button").addEventListener("click", () => {
   const currentText = source.value ? result.textContent : "";
-  setDirection(!isReversed);
+  if (modeSelect.value === "languages") {
+    const currentSource = sourceLanguage.value;
+    sourceLanguage.value = targetLanguage.value;
+    targetLanguage.value = currentSource === "auto" ? "en" : currentSource;
+    updateLanguageLabels();
+  } else {
+    setDirection(!isReversed);
+  }
   source.value = currentText;
   updateTranslation();
   source.focus();
@@ -399,8 +491,26 @@ document.querySelector("#clear-button").addEventListener("click", () => {
 source.addEventListener("input", updateTranslation);
 
 modeSelect.addEventListener("change", () => {
+  const languageMode = modeSelect.value === "languages";
+  sourceLanguage.hidden = !languageMode;
+  targetLanguage.hidden = !languageMode;
+  document.querySelector("#source-language-label").hidden = !languageMode;
+  document.querySelector("#target-language-label").hidden = !languageMode;
+  if (languageMode) {
+    isReversed = false;
+    updateLanguageLabels();
+  }
   updateModeLabels();
   renderAlphabet();
+  updateTranslation();
+});
+
+sourceLanguage.addEventListener("change", () => {
+  updateLanguageLabels();
+  updateTranslation();
+});
+targetLanguage.addEventListener("change", () => {
+  updateLanguageLabels();
   updateTranslation();
 });
 
@@ -431,4 +541,5 @@ copyButton.addEventListener("click", async () => {
 
 updateModeLabels();
 renderAlphabet();
+loadLanguages();
 updateTranslation();
