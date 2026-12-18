@@ -612,3 +612,28 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+.translator-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.translator-controls label {
+  color: #8f8f9b;
+  font: 9px var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.mode-select {
+  min-height: 34px;
+  padding: 0 24px 0 9px;
+  border: 1px solid #373842;
+  border-radius: 5px;
+  background: #22232a;
+  color: #d4d3dc;
+  font: 10px var(--mono);
+}
+
+.language-select {
+  max-width: 150px;
+}

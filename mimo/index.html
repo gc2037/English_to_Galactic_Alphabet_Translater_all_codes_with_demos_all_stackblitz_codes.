@@ -29,7 +29,7 @@
           <h1 id="page-title">Words from one world.<br /><span>Written for another.</span></h1>
           <p class="hero-copy">
             Turn ordinary English into the Galactic alphabet—and decode it right back.
-            Your message never leaves this page.
+            Galactic mode stays in your browser. World-language translations use an external translation service.
           </p>
         </section>
 
@@ -43,12 +43,21 @@
               <label for="mode-select">MODE</label>
               <select class="mode-select" id="mode-select" aria-label="Choose translation mode">
                 <option value="galactic">Galactic</option>
+                <option value="languages">World languages</option>
                 <option value="morse">Morse</option>
                 <option value="binary">Binary</option>
                 <option value="hex">Hexadecimal</option>
                 <option value="base64">Base64</option>
                 <option value="url">URL Encode</option>
                 <option value="rot13">ROT13</option>
+              </select>
+              <label for="source-language" id="source-language-label" hidden>FROM</label>
+              <select class="mode-select language-select" id="source-language" aria-label="Source language" hidden>
+                <option value="auto">Detect language</option>
+              </select>
+              <label for="target-language" id="target-language-label" hidden>TO</label>
+              <select class="mode-select language-select" id="target-language" aria-label="Target language" hidden>
+                <option value="en">English</option>
               </select>
               <button class="swap-button" id="swap-button" type="button" aria-label="Swap translation direction">
                 <span aria-hidden="true">⇄</span>
@@ -152,7 +161,7 @@
             <article class="combination-card">
               <span>06 / PRIVATE</span>
               <strong>Local only</strong>
-              <p>Every conversion runs in your browser. Nothing is uploaded or stored.</p>
+              <p>Classic conversions run in your browser. World-language translations are sent to the configured provider.</p>
             </article>
           </div>
           <div class="code-guide" aria-label="Code reference">
@@ -169,7 +178,7 @@
 
         <section class="note-card">
           <span class="note-icon" aria-hidden="true">✳</span>
-          <p><strong>A note from Earth</strong><br />This is a playful substitution cipher inspired by the Minecraft enchanting-table alphabet. It’s perfect for puzzles and messages—not for keeping secrets.</p>
+          <p><strong>A note from Earth</strong><br />The Galactic alphabet is a playful substitution cipher, not encryption. World-language mode sends text to the configured translation provider; avoid submitting sensitive information.</p>
         </section>
       </main>
 

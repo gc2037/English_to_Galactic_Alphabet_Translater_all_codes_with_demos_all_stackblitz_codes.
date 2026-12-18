@@ -211,6 +211,10 @@ h1 span {
   font-size: 10px;
 }
 
+.language-select {
+  max-width: 150px;
+}
+
 .swap-button {
   min-height: 34px;
   gap: 7px;

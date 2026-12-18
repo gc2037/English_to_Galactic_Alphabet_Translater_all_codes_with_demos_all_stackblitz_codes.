@@ -25,4 +25,4 @@ This version is deliberately split into the three files used by Mimo's HTML, CSS
 - Copying the translated result with clipboard feedback
 - Building the alphabet key from JavaScript data
 
-The alphabet is a playful cipher, not encryption. The app does not transmit the message.
+The Galactic alphabet is a playful cipher, not encryption. Classic conversions are local; World languages mode sends text to its configured translation provider. Run `npm start` for the translation API proxy, and set `LIBRETRANSLATE_URL` and (if required) `LIBRETRANSLATE_API_KEY` to configure the provider.
