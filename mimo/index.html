@@ -20,7 +20,10 @@
           <span class="brand-mark" aria-hidden="true">✳</span>
           <span>GALACTIC<span class="brand-period">.</span></span>
         </a>
-        <a class="top-link" href="#alphabet">Alphabet key <span aria-hidden="true">↗</span></a>
+        <nav class="top-links" aria-label="Page links">
+          <a class="top-link" href="#community">Accounts &amp; friends <span aria-hidden="true">↗</span></a>
+          <a class="top-link" href="#alphabet">Alphabet key <span aria-hidden="true">↗</span></a>
+        </nav>
       </header>
 
       <main>
@@ -28,8 +31,8 @@
           <div class="eyebrow"><span class="status-dot"></span> A FIELD GUIDE TO THE UNKNOWN</div>
           <h1 id="page-title">Words from one world.<br /><span>Written for another.</span></h1>
           <p class="hero-copy">
-            Turn ordinary English into the Galactic alphabet—and decode it right back.
-            Galactic mode stays in your browser. World-language translations use an external translation service.
+            Translate text into Galactic, extract words from images and video, and get help from the on-device guide.
+            Galactic mode and media recognition stay in your browser.
           </p>
         </section>
 
@@ -81,7 +84,7 @@
               ></textarea>
               <div class="panel-footer">
                 <span id="input-hint">Letters, numbers &amp; punctuation are welcome</span>
-                <span class="counter"><span id="char-count">0</span> / 2,000</span>
+                <span class="counter"><span id="char-count">0</span> / <span id="char-limit">2,000</span></span>
               </div>
             </div>
 
@@ -111,6 +114,102 @@
             <button type="button" class="example-chip" data-example="https://example.com/space?q=stars">URL sample</button>
             <button type="button" class="example-chip" data-example="Meet at 8:30">Numbers &amp; time</button>
           </div>
+        </section>
+
+        <section class="feature-grid" aria-label="More translator tools">
+          <article class="feature-card media-card">
+            <div class="eyebrow section-eyebrow">IMAGE &amp; VIDEO TEXT</div>
+            <h2>Translate what you can see.</h2>
+            <p class="feature-copy">Choose an image or video to recognize visible text locally, then send it to the translator. OCR depends on built-in browser support.</p>
+            <label class="upload-button" for="media-file">CHOOSE IMAGE OR VIDEO</label>
+            <input id="media-file" class="visually-hidden" type="file" accept="image/*,video/*" />
+            <div class="media-preview" id="media-preview" hidden>
+              <img id="image-preview" alt="Selected image preview" hidden />
+              <video id="video-preview" controls muted playsinline hidden></video>
+            </div>
+            <p class="feature-status" id="media-status" role="status" aria-live="polite">Select media to check for readable text.</p>
+          </article>
+
+          <article class="feature-card assistant-card">
+            <div class="eyebrow section-eyebrow">LOCAL GUIDE</div>
+            <h2>Ask the assistant.</h2>
+            <p class="feature-copy">Get quick help with the translator, Galactic symbols, or the local friends demo. This guide works offline; it is not connected to an AI service.</p>
+            <form id="assistant-form" class="stack-form">
+              <label class="visually-hidden" for="assistant-question">Ask a question</label>
+              <input id="assistant-question" type="text" maxlength="240" placeholder="How do I add a friend?" required />
+              <button class="action-button" type="submit">ASK</button>
+            </form>
+            <p class="assistant-answer feature-status" id="assistant-answer" role="status" aria-live="polite">Try asking how to translate, decode, or add a friend.</p>
+          </article>
+        </section>
+
+        <section class="community-section" id="community" aria-labelledby="community-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow">LOCAL &amp; ONLINE PROFILES</div>
+              <h2 id="community-title">Find your crew.</h2>
+            </div>
+            <p>Online accounts sync between devices using the same server.<br />Local demos stay in this browser.</p>
+          </div>
+          <div class="community-grid">
+            <article class="feature-card">
+              <h3>Your account</h3>
+              <form id="account-form" class="stack-form account-form">
+                <label class="visually-hidden" for="account-name">Display name</label>
+                <input id="account-name" type="text" maxlength="24" placeholder="Choose a display name" autocomplete="nickname" required />
+                <label class="visually-hidden" for="account-password">Password</label>
+                <input class="account-password" id="account-password" type="password" minlength="8" maxlength="128" placeholder="Password (8+ characters)" autocomplete="new-password" required />
+                <button class="action-button" id="account-submit-button" type="submit">CREATE ACCOUNT</button>
+              </form>
+              <div class="account-actions">
+                <button class="text-action" id="account-mode-toggle" type="button">Already have an account? Log in</button>
+                <button class="text-action" id="local-demo-button" type="button">Use local-only demo</button>
+                <button class="text-action" id="logout-button" type="button" hidden>LOG OUT</button>
+              </div>
+              <label class="field-label" for="account-select">CURRENT ACCOUNT</label>
+              <select id="account-select" class="feature-select" aria-label="Current local account" hidden></select>
+              <p class="feature-status" id="account-status" role="status" aria-live="polite">Sign up online for a cross-device friend code, or use a local demo profile.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Friends &amp; messages</h3>
+              <form id="friend-form" class="stack-form">
+                <label class="visually-hidden" for="friend-code">Friend code</label>
+                <input id="friend-code" type="text" maxlength="12" placeholder="Enter a friend code" autocapitalize="characters" required />
+                <button class="action-button" type="submit">ADD FRIEND</button>
+              </form>
+              <label class="field-label" for="friend-select">CHAT WITH</label>
+              <select id="friend-select" class="feature-select" aria-label="Choose a friend" hidden></select>
+              <div class="chat-log" id="chat-log" role="log" aria-live="polite">Sign in to add friends across devices, or create local demo profiles.</div>
+              <form id="message-form" class="stack-form message-form">
+                <label class="visually-hidden" for="message-text">Message</label>
+                <input id="message-text" type="text" maxlength="500" placeholder="Write a message..." required disabled />
+                <button class="action-button" type="submit" disabled>SEND</button>
+              </form>
+              <p class="feature-status" id="friend-status" role="status" aria-live="polite"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="developer-section" aria-labelledby="developer-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow">ADVANCED TOOLS</div>
+              <h2 id="developer-title">Developer mode.</h2>
+            </div>
+            <p>Unlocks a larger local input limit and symbol diagnostics.<br />This is a demo switch, not authentication.</p>
+          </div>
+          <article class="feature-card">
+            <form id="developer-form" class="stack-form developer-form">
+              <label class="visually-hidden" for="developer-pin">Developer PIN</label>
+              <input id="developer-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" autocomplete="off" required />
+              <button class="action-button" type="submit">UNLOCK</button>
+            </form>
+            <p class="feature-status" id="developer-status" role="status" aria-live="polite">Enter the developer PIN to enable local diagnostics.</p>
+            <div class="developer-tools" id="developer-tools" hidden>
+              <button class="text-action" id="inspect-button" type="button">INSPECT OUTPUT SYMBOLS</button>
+              <pre class="symbol-inspector" id="symbol-inspector" hidden></pre>
+            </div>
+          </article>
         </section>
 
         <section class="alphabet-section" id="alphabet" aria-labelledby="alphabet-title">

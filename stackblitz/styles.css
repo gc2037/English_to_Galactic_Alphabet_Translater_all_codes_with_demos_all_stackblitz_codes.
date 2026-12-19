@@ -637,3 +637,255 @@ h2 {
 .language-select {
   max-width: 150px;
 }
+
+.top-links {
+  display: flex;
+  gap: 20px;
+}
+
+.feature-grid,
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-grid {
+  margin-top: 20px;
+}
+
+.community-section,
+.developer-section {
+  padding-top: 70px;
+  scroll-margin-top: 28px;
+}
+
+.community-section .section-heading,
+.developer-section .section-heading {
+  margin-bottom: 20px;
+}
+
+.feature-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #30313b;
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgb(29 30 38 / 95%), rgb(22 23 29 / 97%));
+}
+
+.feature-card h2 {
+  margin: 11px 0 8px;
+  font-size: 23px;
+}
+
+.feature-card h3 {
+  margin: 0 0 17px;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.feature-copy,
+.feature-status {
+  color: #a4a4b0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.feature-copy {
+  min-height: 58px;
+  margin-bottom: 16px;
+}
+
+.feature-status {
+  margin: 12px 0 0;
+}
+
+.upload-button,
+.action-button {
+  min-height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #373842;
+  border-radius: 5px;
+  background: #22232a;
+  color: var(--accent);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.upload-button:hover,
+.action-button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.action-button:disabled {
+  color: #696a75;
+  cursor: not-allowed;
+}
+
+.stack-form {
+  display: flex;
+  gap: 8px;
+}
+
+.stack-form input,
+.feature-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #373842;
+  border-radius: 5px;
+  outline: 0;
+  background: #17181e;
+  color: var(--text);
+  font: 12px var(--sans);
+}
+
+.stack-form input:focus,
+.feature-select:focus {
+  border-color: var(--violet);
+}
+
+.account-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.account-password {
+  grid-column: 1 / -1;
+}
+
+.account-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.field-label {
+  margin-top: 16px;
+  display: block;
+  color: #8f8f9b;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.feature-select {
+  margin-top: 6px;
+  font-family: var(--sans);
+}
+
+.chat-log {
+  height: 128px;
+  margin-top: 12px;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #15161b;
+  color: #a4a4b0;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.message-form {
+  margin-top: 8px;
+}
+
+.assistant-answer {
+  min-height: 40px;
+}
+
+.media-preview {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #111217;
+}
+
+.media-preview img,
+.media-preview video {
+  width: 100%;
+  max-height: 240px;
+  display: block;
+  object-fit: contain;
+}
+
+.developer-form {
+  max-width: 370px;
+}
+
+.developer-form input {
+  max-width: 230px;
+}
+
+.developer-tools {
+  margin-top: 10px;
+}
+
+.symbol-inspector {
+  max-height: 190px;
+  margin: 12px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: #d3cbff;
+  font: 10px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 720px) {
+  .feature-grid,
+  .community-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .community-section,
+  .developer-section {
+    padding-top: 58px;
+  }
+
+  .feature-copy {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-links {
+    gap: 11px;
+  }
+
+  .top-link {
+    font-size: 9px;
+  }
+
+  .feature-card {
+    padding: 16px;
+  }
+
+  .section-heading p {
+    text-align: left;
+  }
+}
